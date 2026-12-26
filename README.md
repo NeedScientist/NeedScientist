@@ -4,7 +4,12 @@ NeedScientist는 누구나 과학 가설을 제안하고, 실험 결과를 공�
 
 ## 공식 웹사이트
 
-https://needscientist.github.io/NeedScientist/
+[NeedScientist(니드사이언티스트) 과학 실험 커뮤니티](https://needscientist.github.io/NeedScientist/)
+
+## 로그인 없이 시작하는 과학 실험
+
+- [종이 다리 실험으로 배우는 가설 쓰는 법](https://needscientist.github.io/NeedScientist/paper-bridge.html) — 두 조건에서 측정한 동전 수를 입력하고 평균을 비교하세요.
+- [지구와 달의 진자 실험](https://needscientist.github.io/NeedScientist/pendulum.html) — 중력과 줄 길이를 바꾸며 주기가 어떻게 달라지는지 확인하세요.
 
 ## 주요 기능
 
