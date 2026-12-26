@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>가상 과학 실험실 10종 | NeedScientist 니드사이언티스트</title>
+<meta name="description" content="포물선 운동부터 빛의 굴절과 행성 궤도까지, 10가지 과학 모형에서 조건을 바꾸고 결과를 비교하세요. 로그인 없이 실험 기록을 CSV로 내려받을 수 있습니다.">
+<link rel="canonical" href="https://needscientist.github.io/NeedScientist/lab.html">
+<meta property="og:title" content="내 손으로 바꾸는 물리 법칙의 조건 | NeedScientist 가상 실험실">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6fb;color:#132446;font:16px/1.6 system-ui,sans-serif;word-break:keep-all}header{background:white;border-bottom:1px solid #dce4ef}main,header div{width:min(1160px,93%);margin:auto}header div,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header div{padding:16px 0}a{color:#174dc4;text-decoration:none;font-weight:700}header a:first-child{color:#102047;font-size:21px;letter-spacing:-1px}em{color:#215dea;font-style:normal}h1,h2,p{margin:0}h1{font-size:clamp(28px,4vw,42px);letter-spacing:-.055em}h2{font-size:22px;letter-spacing:-.04em}.intro{margin:26px 0 18px}.intro p,small,.muted{color:#51647f}nav{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-bottom:18px}nav a,button{font:inherit;font-weight:650;color:#274263;background:white;border:1px solid #d9e3f0;border-radius:12px;padding:10px 14px;cursor:pointer}nav a{display:flex;align-items:center;gap:10px}nav b{font:13px monospace;color:#4772ce}nav a[aria-current],.blue{color:white;background:#2057df;border-color:#2057df}nav a[aria-current] b{color:#cbe4ff}button:hover,nav a:hover{box-shadow:0 0 0 2px #83b7ff}button:disabled{opacity:.5;cursor:default}.workspace{display:grid;grid-template-columns:1.7fr 1fr;gap:16px}.stage,section,aside{border-radius:22px;padding:22px;background:white;min-width:0;border:1px solid #e0e7f0}.stage{background:linear-gradient(135deg,#101c39,#132e50);color:white;display:flex;flex-direction:column;justify-content:space-between}.stage small{color:#6df3d4;letter-spacing:1.5px;font-weight:700}.stage button{background:#ffffff0d;border-color:#ffffff30;color:white;padding:7px 13px}.stage .muted{color:#becee5;font-size:13px}canvas{width:100%;height:auto;display:block;margin:12px 0}.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}.stats div{padding:12px;border-radius:12px;background:#edf4ff}.stats strong{display:block;color:#1149bb;font-size:clamp(18px,2vw,24px);font-variant-numeric:tabular-nums}label{display:block;margin:13px 0}output{color:#1754ce;font-weight:700}input{width:100%;accent-color:#2057df;cursor:pointer;margin:9px 0;height:20px}aside .blue{width:100%}details{padding:14px 0 0;color:#42587a}summary{cursor:pointer;font-weight:700}section{margin:16px 0}section button{font-size:14px}#records{margin-top:14px}.entry{padding:12px 0;border-top:1px solid #e0e7f0;display:flex;justify-content:space-between;align-items:center;gap:10px}.entry button{padding:6px 10px;flex-shrink:0}footer{padding:8px 0 42px}#msg{overflow-wrap:anywhere;min-height:24px;color:#2554b5;font-size:14px}
+@media(max-width:850px){.workspace{grid-template-columns:1fr}nav{grid-template-columns:repeat(3,1fr)}nav a{padding:8px;font-size:14px;gap:5px}.stage,aside,section{padding:16px}header a{font-size:14px}.intro{margin:14px 0}.intro p{font-size:14px}}@media(max-width:540px){nav{grid-template-columns:repeat(2,1fr);gap:4px}nav a{padding:6px 10px}.stage h2{font-size:19px}.stage button{font-size:14px}.stage{padding:13px}.stats{margin:8px 0}label{margin:5px 0}body{font-size:15px}}
+</style></head><body>
+<header><div><a href="./">Need<em>Scientist</em></a><a href="./#write">가설 쓰기 ↗</a></div></header>
+<main><div class="intro"><h1>가상 실험실 <em>10</em></h1><p>먼저 결과를 예상해 보세요. 한 번에 한 조건만 바꾸면 차이를 설명하기 쉬워요.</p></div>
+<nav aria-label="실험 선택">
+<a href="#1"><b>01</b>포물선 운동</a>
+<a href="#2"><b>02</b>진자</a>
+<a href="#3"><b>03</b>용수철</a>
+<a href="#4"><b>04</b>파동</a>
+<a href="#5"><b>05</b>빛의 굴절</a>
+<a href="#6"><b>06</b>부력</a>
+<a href="#7"><b>07</b>기체 압력</a>
+<a href="#8"><b>08</b>전기 회로</a>
+<a href="#9"><b>09</b>지레</a>
+<a href="#10"><b>10</b>행성 궤도</a>
+</nav>
+<div class="workspace"><div class="stage"><div><small id="num"></small><h2 id="question"></h2></div>
+<canvas width="1440" height="760" aria-label="조건에 따라 달라지는 실험 모형"></canvas>
+<div class="row"><div><button id="play">멈춤</button> <button id="restart">처음부터</button></div><span class="muted" id="scale"></span></div></div>
+<aside><div class="row"><h2>실험 조건</h2><button id="reset">초기화</button></div><div id="inputs"></div><div class="stats" id="stats" aria-live="polite"></div>
+<button class="blue" id="save">＋ 결과 기록</button><details id="info"><summary>원리와 모형의 한계</summary><p id="theory"></p></details></aside></div>
+<section><div class="row"><h2>실험 노트 <em id="count"></em></h2><div><button id="share">실험 링크 복사</button> <button id="csv">CSV 받기</button></div></div>
+<p id="msg" role="status"></p><div id="records"></div><small>이 브라우저에 실험별 최근 20회까지 저장합니다. 공유 링크에는 현재 조건만 들어가요.</small></section>
+<footer class="row"><a href="./paper-bridge.html">직접 해 보기 · 종이 다리 실험 →</a><a href="./pendulum.html">지구와 달의 진자 비교 →</a></footer></main>
+<script>
+'use strict'
+const $=s=>document.querySelector(s), c=$('canvas').getContext('2d'),pi=Math.PI,{sin,cos,sqrt,atan2,asin}=Math
+c.scale(2,2)
+const mint='#68f4d2',blue='#87baff',amber='#ffcd71',white='#e9f3ff',dim='#7796bf'
+function path(points,color=white,w=3,dash=[]){
+ c.beginPath();points.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.strokeStyle=color;c.lineWidth=w;c.setLineDash(dash);c.stroke();c.setLineDash([])
+}
+function line(a,b,x,y,...args){path([[a,b],[x,y]],...args)}
+function rect(x,y,w,h,color){c.fillStyle=color;c.fillRect(x,y,w,h)}
+function dot(x,y,r,color=mint){c.beginPath();c.arc(x,y,r,0,pi*2);c.fillStyle=color;c.fill()}
+function text(s,x,y,color=white){c.fillStyle=color;c.font='bold 22px system-ui';c.textAlign='center';c.fillText(s,x,y)}
+function ball(x,y,r,col=mint){let g=c.createRadialGradient(x-r*.35,y-r*.4,0,x,y,r);g.addColorStop(0,'white');g.addColorStop(.45,col);g.addColorStop(1,'#2852a0');dot(x,y,r,g)}
+const seq=(n,f)=>Array.from({length:n},(_,i)=>f(i)),fmt=n=>Number(n.toFixed(3)).toString()
+const labs=[
+['몇 도로 던지면 가장 멀리 갈까?',[['처음 속력','m/s',5,30,1,20],['발사 각도','°',10,80,1,35]],['수평 거리','m','최고 높이','m'],'공기 저항이 없고 출발과 도착 높이가 같을 때, 수평 거리는 v²sin(2θ)/g입니다. 속력을 고정하고 30°, 45°, 60°를 비교하세요. g = 9.81 m/s²입니다.','거리 눈금 고정 · 반복 재생',(v,a)=>{
+ let r=a*pi/180,d=v*v*sin(2*r)/9.81,h=(v*sin(r))**2/19.62
+ return [d,h,t=>{line(45,320,685,320,dim);for(let i=0;i<=90;i+=15){line(50+6*i,315,50+6*i,329,dim);text(i+'m',50+6*i,358)}
+ let pos=u=>[50+6*d*u,320-24*h*u*(1-u)]
+ path(seq(81,i=>pos(i/80)),mint,3,[6,6]);ball(...pos(Math.min(1,(t%2.8)/2.3)),12,amber);dot(...pos(1),5);text('착지',Math.max(82,50+6*d),293,amber)}]
+}],
+['진자의 길이를 두 배로 늘리면?',[['줄 길이','cm',20,150,5,80],['중력 가속도','m/s²',1,12,.01,9.81]],['왕복 주기','s','진동수','Hz'],'작은 각도에서 주기 T ≈ 2π√(L/g)입니다. 마찰을 무시합니다. 중력을 달의 1.62로 바꾸고 지구와 비교하세요.','실제 시간 · 시작 각도 10°',(l,g)=>{
+ let T=2*pi*sqrt(l/100/g);return [T,1/T,t=>{let a=pi/18*cos(2*pi*t/T),x=360+l*1.9*sin(a),y=40+l*1.9*cos(a)
+ line(224,40,496,40,blue,7);line(360,40,360,350,dim,2,[5,6]);line(360,40,x,y);dot(360,40,6);ball(x,y,21);text(l+' cm',495,120)}]
+}],
+['무거운 추는 더 느리게 진동할까?',[['질량','kg',.5,5,.5,2],['용수철 상수','N/m',10,100,5,40]],['주기','s','최대 탄성력','N'],'수평면에서 마찰을 무시하고 진폭을 0.2m로 고정합니다. 탄성력 F = −kx, 주기 T = 2π√(m/k)입니다.','실제 시간 · 수평 진동',(m,k)=>{
+ let T=2*pi*sqrt(m/k);return [T,k*.2,t=>{let x=395+142*cos(2*pi*t/T)
+ rect(64,80,18,175,blue);line(82,255,655,255,dim);line(395,80,395,302,dim,2,[6,6]);text('평형점',395,333)
+ path(seq(41,i=>[82+(x-127)*i/40,210+(i%2?24:-24)]),mint,4);rect(x-45,165,90,90,blue);text(m+' kg',x,218,'#102142')}]
+}],
+['같은 속력에서 진동수가 커지면?',[['파동 속력','m/s',1,5,.5,3],['진동수','Hz',.5,3,.1,1]],['파장','m','주기','s'],'일정한 속력으로 오른쪽으로 진행하는 사인파입니다. 파장 λ = 속력 ÷ 진동수입니다. 노란 점은 한 위치에서 위아래로 움직입니다.','가로 10 m · 실제 시간',(v,f)=>[v/f,1/f,t=>{
+ let y=x=>185-95*sin(2*pi*f*(x/v-t));line(36,185,684,185,dim);path(seq(1001,i=>[40+.64*i,y(i/100)]),mint);dot(360,y(5),11,amber);for(let i=0;i<=10;i+=2)text(i+'m',40+64*i,335)
+}]],
+['물속으로 들어간 빛은 얼마나 꺾일까?',[['입사각','°',0,75,1,50],['아래 매질의 굴절률','',1,2,.01,1.33]],['굴절각','°','꺾인 각도','°'],'공기의 굴절률을 1로 놓으면 sin(입사각) = n × sin(굴절각)입니다. 각도는 수직인 법선에서 잽니다. 반사광은 생략했습니다.','빛의 경로 · 이동 속도는 예시',(a,n)=>{
+ let r=a*pi/180,b=asin(sin(r)/n),deg=b*180/pi
+ return [deg,a-deg,t=>{rect(0,185,720,195,'#217cc955');line(0,185,720,185,blue);line(360,5,360,375,white,2,[6,6])
+ const pos=u=>{let z=u<0?r:b;return [360+u*sin(z),185+u*cos(z)]}
+ path([pos(-175),pos(0),pos(175)],amber,4);dot(...pos(t*130%350-175),8);text('공기',74,48);text('n = '+n,87,338);text(a+'°',422,89);text(fmt(deg)+'°',276,293,mint)}]
+}],
+['같은 크기의 물체도 가라앉을까?',[['물체 밀도','kg/m³',200,1500,25,675],['액체 밀도','kg/m³',800,1300,25,1000]],['잠긴 부피','%','정지 상태',''],'물체가 뜰 때 잠긴 비율은 물체 밀도 ÷ 액체 밀도입니다. 더 무거우면 바닥에 닿으며, 밀도가 같으면 어느 깊이에서나 평형입니다.','평형 위치 · 움직임은 수면 표시',(a,b)=>{
+ let f=Math.min(1,a/b),y=a>b?235:a===b?176:140-110*(1-f)
+ return [100*f,a>b?'가라앉음':a===b?'중성 부력':'뜸',t=>{rect(78,140,564,205,'#287ed677');rect(305,y,110,110,amber);rect(305,Math.max(y,140),110,110*f,'#44a9ab77')
+ path([[78,40],[78,346],[642,346],[642,40]],blue,5);path(seq(201,i=>[78+i*2.82,140+2*sin(i*.4+t*3)]),mint);text('액체',154,293);text('수면',560,122)}]
+}],
+['부피를 절반으로 줄이면 압력은?',[['부피','L',5,30,1,15],['온도','K',200,600,10,300]],['압력','kPa','압력 × 부피','J'],'이상 기체 1몰에서 PV = nRT입니다. R ≈ 8.314 J/(mol·K)입니다. 점은 입자를 상징하며 실제 분자 궤적은 아닙니다.','이상 기체 · 입자 속도는 예시',(v,T)=>{
+ let w=v*18,B=x=>1-Math.abs((x%2)-1)
+ return [8.314*T/v,8.314*T,t=>{path([[80+w,66],[80,66],[80,313],[80+w,313]],blue,6);rect(80+w,63,14,254,white);rect(94+w,183,610-w,12,dim)
+ for(let i=1;i<=45;i++){let z=t*120*sqrt(T/300);dot(90+(w-20)*B(i*1.13+z*(1.2+cos(i))/(w-20)),76+226*B(i*.673+z*(1.2+sin(i))/226),4,mint)}
+ text(v+' L',80+w/2,353)}]
+}],
+['저항이 커지면 전류는 어떻게 될까?',[['전압','V',1,12,.5,6],['저항','Ω',10,100,5,30]],['전류','A','소비 전력','W'],'이상적인 직류 회로에서 전류 I = V/R, 전력 P = VI입니다. 점은 관습적인 전류 방향을 나타내며 전자의 이동 방향과 반대입니다.','회로 모형 · 점의 속도는 예시',(v,r)=>{
+ let I=v/r;return [I,v*I,t=>{path([[120,157],[120,80],[600,80],[600,300],[120,300],[120,208]],blue,5)
+ for(let i=0;i<12;i++){let d=(i*1400/12+t*(28+I*220))%1400,x=d<480?120+d:d<700?600:d<1180?1300-d:120,y=d<480?80:d<700?d-400:d<1180?300:1480-d;if(x!==120||y<150||y>214)dot(x,y,6,mint)}
+ line(80,157,160,157,white,6);line(98,208,142,208,white,6);text('+',61,157);text('−',61,217);text(v+' V',198,193)
+ rect(283,56,154,48,amber);text(r+' Ω',360,89,'#102047');text('전류 방향 →',360,260,mint)}]
+}],
+['받침점에서 멀리 누르면 힘이 줄어들까?',[['왼쪽 추 질량','kg',1,10,1,5],['오른쪽 거리','cm',20,100,5,75]],['필요한 힘','N','힘의 모멘트','N·m'],'막대의 무게를 무시합니다. 왼쪽 추는 받침점에서 50cm 떨어져 있습니다. 평형일 때 양쪽의 힘 × 거리가 같습니다. 중력 가속도는 9.81m/s²입니다.','평형 모형 · 화살표는 힘의 방향',(m,d)=>{
+ let F=m*9.81*50/d,x=310+d*3;return [F,m*9.81*.5,t=>{path([[250,300],[310,190],[370,300],[250,300]],blue,5);line(92,186,646,186,white,10);rect(119,181-m*9,82,m*9,amber);text(m+' kg',160,160-m*9);text('50 cm',195,225);text(d+' cm',x+21,225);let y=157+6*sin(t*4);line(x,72,x,y,mint,6);path([[x-14,y-15],[x,y],[x+14,y-15]],mint,5);text(fmt(F)+' N',x,50,mint);text('받침점',310,340)}]
+}],
+['별에서 멀어지면 1년은 얼마나 길어질까?',[['궤도 반지름','AU',.5,3,.1,1],['별의 질량','태양 질량',.5,3,.1,1]],['공전 주기','년','궤도 속력','km/s'],'행성의 질량을 무시한 원 궤도입니다. 공전 주기(년) ≈ √(반지름³/별 질량)입니다. 1 AU는 지구와 태양 사이의 평균 거리입니다. 천체 크기는 실제 비율과 다릅니다.','4초 = 1년 · 원 궤도',(r,m)=>{
+ let T=sqrt(r**3/m);return [T,29.78*sqrt(m/r),t=>{for(let i=0;i<65;i++)dot((i*139)%720,(i*i*41)%380,1.2,dim)
+ let R=55*r,a=-2*pi*t/(4*T);path(seq(161,i=>[360+R*cos(i*pi/80),190+R*sin(i*pi/80)]),dim,2);dot(360,190,26,'#ffca6022');ball(360,190,12+2*m,amber);let x=360+R*cos(a),y=190+R*sin(a);line(360,190,x,y,blue,1,[5,5]);ball(x,y,9);text(r+' AU',105,55)}]
+}]]
+let id,lab,values,draw,started=0,elapsed=0,paused=matchMedia('(prefers-reduced-motion: reduce)').matches,rows=[],summary=[]
+const links=Array.from(document.querySelectorAll('nav a')),play=$('#play')
+function readHash(){
+ const [key,params='']=location.hash.slice(1).split('?')
+ id=links.findIndex(a=>a.getAttribute('href')==='#'+key);if(id<0)id=0
+ lab=labs[id];links.forEach((a,i)=>{a.removeAttribute('aria-current');if(i===id)a.setAttribute('aria-current','page')})
+ $('#num').textContent='LAB '+String(id+1).padStart(2,'0')+' / '+links[id].lastChild.textContent
+ $('#question').textContent=lab[0];$('#theory').textContent=lab[3];$('#scale').textContent=lab[4];$('#info').open=false;$('#msg').textContent=''
+ $('canvas').setAttribute('aria-label',lab[0]+' '+lab[4])
+ let query=new URLSearchParams(params)
+ $('#inputs').innerHTML=lab[1].map(([name,u,min,max,step,def],i)=>'<label><span class="row">'+name+'<output id="o'+i+'"></output></span><input aria-label="'+name+'" id="i'+i+'" type="range" min="'+min+'" max="'+max+'" step="'+step+'" value="'+def+'"></label>').join('')
+ lab[1].forEach((v,i)=>{let el=$('#i'+i),val=Number(query.get('p'+i));if(val>=v[2]&&val<=v[3])el.value=val;el.oninput=update})
+ try{rows=JSON.parse(localStorage.getItem('ns.lab.'+id)||'[]');if(!Array.isArray(rows)||rows.some(r=>!Array.isArray(r)||r.length!==4||!r.every(Number.isFinite)))rows=[]}catch{rows=[]}
+ update();renderRows()
+}
+function update(){
+ values=lab[1].map((v,i)=>{let n=Number($('#i'+i).value);$('#o'+i).textContent=n+' '+v[1];return n})
+ let [a,b,f]=lab[5](...values);draw=f;summary=[fmt(a),typeof b==='number'?fmt(b):b]
+ $('#stats').innerHTML=summary.map((val,i)=>'<div><small>'+lab[2][i*2]+'</small><strong>'+val+' '+lab[2][i*2+1]+'</strong></div>').join('')
+ $('#msg').textContent='';restart()
+}
+function paint(){c.clearRect(0,0,720,380);for(let x=20;x<720;x+=40)for(let y=10;y<380;y+=40)dot(x,y,1.4,'#335073');draw(elapsed)}
+function restart(){elapsed=0;started=performance.now();paint()}
+function tick(now){if(!paused&&!document.hidden){elapsed+=Math.max(0,Math.min(.1,(now-started)/1000));paint()}started=now;requestAnimationFrame(tick)}
+play.textContent=paused?'재생':'멈춤'
+play.onclick=()=>{paused=!paused;play.textContent=paused?'재생':'멈춤'}
+$('#restart').onclick=restart
+$('#reset').onclick=()=>{lab[1].forEach((v,i)=>$('#i'+i).value=v[5]);update()}
+function renderRows(){
+ $('#count').textContent=rows.length+' / 20';$('#csv').disabled=!rows.length
+ $('#records').innerHTML=rows.map(([a,b,x,y],i)=>'<div class="entry"><div><small>'+lab[1][0][0]+' '+a+' '+lab[1][0][1]+' · '+lab[1][1][0]+' '+b+' '+lab[1][1][1]+'</small><br><b>'+lab[2][0]+' '+fmt(x)+' '+lab[2][1]+'　'+lab[2][2]+' '+(id===5?lab[5](a,b)[1]:fmt(y))+' '+lab[2][3]+'</b></div><button data-del="'+i+'">삭제</button></div>').join('')||'<p class="muted">아직 기록이 없어요. 첫 조건을 기록하고 한 가지 값을 바꿔 보세요.</p>'
+}
+function persist(){renderRows();try{localStorage.setItem('ns.lab.'+id,JSON.stringify(rows));$('#msg').textContent='이 브라우저에 저장했어요.'}catch{$('#msg').textContent='저장 공간에 접근할 수 없어요. 다른 실험으로 이동하기 전에 CSV를 받아 주세요.'}}
+$('#save').onclick=()=>{let [a,b]=lab[5](...values);rows.unshift([...values,a,typeof b==='number'?b:0]);rows.length=Math.min(rows.length,20);persist()}
+$('#records').onclick=e=>{if(e.target.dataset.del!==undefined){rows.splice(Number(e.target.dataset.del),1);persist()}}
+$('#share').onclick=async()=>{let url=location.href.split('#')[0].split('?')[0]+'#'+(id+1)+'?p0='+values[0]+'&p1='+values[1];try{await navigator.clipboard.writeText(url);$('#msg').textContent='현재 조건을 담은 링크를 복사했어요.'}catch{$('#msg').textContent=url}}
+$('#csv').onclick=()=>{
+ let header=[...lab[1].map(v=>v[0]+' '+v[1]),lab[2][0]+' '+lab[2][1],lab[2][2]+' '+lab[2][3]]
+ let lines=rows.map(([a,b,x,y])=>[a,b,fmt(x),id===5?lab[5](a,b)[1]:fmt(y)])
+ let link=document.createElement('a');link.href=URL.createObjectURL(new Blob(['\uFEFF'+[header,...lines].map(r=>r.join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));link.download='NeedScientist-'+(id+1)+'.csv';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),2000)
+}
+window.addEventListener('hashchange',()=>{readHash();if(innerWidth<850) $('.stage').scrollIntoView({block:'start'})});readHash();requestAnimationFrame(tick)
+</script></body></html>
