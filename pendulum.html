@@ -1,0 +1,40 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>진자의 길이와 주기 실험 | NeedScientist 가상 실험실</title>
+<meta name="description" content="진자의 길이와 중력을 바꾸며 한 번 왕복하는 시간을 비교하고, 주기가 두 배가 되는 조건을 찾아보세요.">
+<link rel="canonical" href="https://needscientist.github.io/NeedScientist/pendulum.html">
+<style>
+body{margin:32px auto;padding:0 20px;max-width:760px;background:#f5f8ff;color:#10203d;font:17px/1.7 system-ui;word-break:keep-all}a{color:#164ed4;font-weight:bold;text-decoration:none}h1,h2{letter-spacing:-.05em;line-height:1.25}section{background:#10203d;color:white;border-radius:24px;padding:24px}svg,input{width:100%;accent-color:#76ebce}svg{height:240px}output{color:#76ebce;font-size:25px}button,select{font:inherit;border:0;border-radius:10px;padding:6px 12px;margin:6px 0;cursor:pointer}summary{cursor:pointer;color:#164ed4}small{color:#aec1e8}
+</style>
+<a href="./">← NeedScientist</a><h1>실이 길어지면 더 천천히 흔들릴까?</h1>
+<p>진자가 출발점으로 돌아오기까지 걸리는 시간을 ‘주기’라고 해요. 길이를 25cm에서 100cm로 늘리면 주기는 몇 배가 될까요?</p>
+<section>
+<label>중력 <select id="gravity"><option value="9.81">지구</option><option value="1.62">달</option></select></label>
+<svg viewBox="0 0 300 260" aria-label="작은 각도로 움직이는 진자"><path stroke="#617397" stroke-dasharray="4 6" d="M150 20V250"/><path stroke="white" d="M110 20H190"/><g id="arm"><line id="thread" x1="150" y1="20" x2="150" stroke="#dbedff" stroke-width="2"/><circle id="bob" cx="150" r="13" fill="#76ebce"/></g></svg>
+<label>길이 <b id="cm"></b><input type="range" min="10" max="100" value="25" id="lengthSlider"></label>
+주기 <output id="period"></output>　<button id="pause">멈춤</button> <button id="record">값 기록</button>
+<div id="log" aria-live="polite"></div><small>최근 5회 기록 · 페이지를 닫으면 사라져요.</small></section>
+<h2>한 번에 한 조건만 바꿔 보세요</h2>
+<p>지구에서 25cm와 100cm의 주기를 각각 기록하세요. 다음으로 길이는 100cm로 유지하고 달로 바꿔 보세요. 어느 조건에서 주기가 가장 길었나요?</p>
+<details><summary>예측과 계산 결과 비교하기</summary><p>지구에서는 약 1초에서 2초로 늘어나요. 길이가 4배가 되면 주기는 2배가 됩니다. 달에서는 중력이 약해 같은 100cm라도 약 4.94초가 걸려요.</p></details>
+<p>이 모형은 작은 각도에서 마찰이 없다고 가정해 T ≈ 2π√(L/g)로 계산합니다. L은 미터 단위 길이, g는 중력 가속도(m/s²)입니다. 화면의 수치는 모형의 예측값입니다.</p>
+<a href="./#write">나만의 가설 작성하기 →</a>
+<script>
+const el=id=>document.getElementById(id)
+let t,phase=0,last=performance.now(),paused=matchMedia('(prefers-reduced-motion: reduce)').matches
+function draw(){el('arm').setAttribute('transform','rotate('+10*Math.cos(phase)+' 150 20)')}
+function reset(){
+ const l=+el('lengthSlider').value
+ t=2*Math.PI*Math.sqrt(l/100/el('gravity').value)
+ el('cm').textContent=l+' cm'
+ el('period').value=t.toFixed(2)+'초'
+ el('thread').setAttribute('y2',20+l*2.1)
+ el('bob').setAttribute('cy',20+l*2.1)
+ phase=0;draw()
+}
+el('gravity').onchange=el('lengthSlider').oninput=reset;reset()
+function tick(now){if(!paused){phase+=(now-last)*.002*Math.PI/t;draw()}last=now;requestAnimationFrame(tick)}
+requestAnimationFrame(tick)
+function label(){el('pause').textContent=paused?'재생':'멈춤'}
+label();el('pause').onclick=()=>{paused=!paused;label()}
+el('record').onclick=()=>{let row=document.createElement('div'),log=el('log');row.textContent=[el('gravity').selectedOptions[0].text,el('cm').textContent,el('period').value].join(' · ');log.prepend(row);if(log.children.length>5)log.lastChild.remove()}
+</script></html>
