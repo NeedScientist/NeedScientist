@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>종이 다리 실험으로 배우는 과학 가설 쓰는 법 | NeedScientist</title>
+<meta name="description" content="평평한 종이와 지그재그로 접은 종이 중 어느 쪽이 동전을 더 많이 견딜까요? 가설 세우기부터 변인 통제, 3회 측정과 평균 비교까지 직접 해 보세요.">
+<link rel="canonical" href="https://needscientist.github.io/NeedScientist/paper-bridge.html">
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:28px 18px 80px;max-width:760px;background:#f5f8ff;color:#112344;font:17px/1.75 system-ui;word-break:keep-all}
+a{color:#174cc7;font-weight:700}header{display:flex;justify-content:space-between;font-size:15px}header a{text-decoration:none}
+h1,h2{letter-spacing:-.055em;line-height:1.3}h1{font-size:clamp(29px,5vw,44px)}h2{margin-top:36px;font-size:24px}
+figure{margin:28px 0;padding:24px;background:#112850;border-radius:22px;color:white}figcaption{color:#89eed7;font-size:14px}svg{width:100%;display:block}
+li{margin-bottom:10px}form{padding:14px;background:white;border:1px solid #dae3f3;border-radius:18px}table{width:100%;table-layout:fixed}th{font-size:14px}input,button{font:inherit;border:1px solid #becfe9;border-radius:9px;padding:8px;background:white;width:100%}button{cursor:pointer;color:#174cc7}output{display:block;padding:14px;color:#174cc7;font-weight:700}small{color:#51647e}
+</style></head><body>
+<header><a href="./">← NeedScientist</a><a href="./pendulum.html">진자 실험 ↗</a></header>
+<main><h1>종이를 접으면 다리가 더 튼튼해질까?</h1>
+<p>같은 종이 두 장을 준비하세요. 한 장은 그대로 두고 한 장은 부채처럼 접습니다. 종이의 양이 같아도 모양에 따라 버틸 수 있는 동전 수가 달라질까요?</p>
+<figure><figcaption>다리의 끝에서 본 종이 모양</figcaption>
+<svg viewBox="0 0 500 120" role="img" aria-label="왼쪽은 평평한 종이, 오른쪽은 산과 골이 반복되는 종이 단면"><path d="M10 60H230 M296 89l22 -58 22 58 22 -58 22 58 22 -58 22 58 22 -58 22 58" stroke="#8af3da" stroke-width="5" fill="none" stroke-linejoin="round"/></svg>
+가설 예시　지그재그로 접은 다리는 평평한 다리보다 무너지기 전까지 더 많은 동전을 견딜 것이다.</figure>
+<h2>무엇을 바꾸고 무엇을 잴까?</h2>
+<p>바꾸는 조건은 <strong>종이를 접는 방식</strong> 하나입니다. 측정할 값은 다리가 5초 동안 지탱한 최대 동전 수예요. 종이의 종류와 크기, 책 사이 거리, 동전의 종류와 놓는 위치는 같게 유지하세요.</p>
+<h2>실험 방법</h2>
+<ol><li>낮고 같은 높이의 책 두 권을 책상 위에 15cm 간격으로 놓으세요. 같은 크기의 A4 종이 6장과 같은 종류의 동전 20개를 준비하세요.</li>
+<li>종이의 긴 방향이 두 책을 잇도록 올리세요. 접는 조건에서는 접힌 선이 두 책을 잇도록 약 2cm 간격으로 번갈아 접으세요.</li>
+<li>두 조건 모두 중앙에 같은 작은 종이 받침을 올리고 동전을 한 개씩 놓으세요. 5초 안에 종이가 바닥에 닿거나 동전이 떨어지면 직전까지 성공한 개수를 적으세요. 첫 동전부터 실패하면 0개입니다.</li>
+<li>새 종이로 각 조건을 세 번씩 시험하세요. 20개를 모두 견디면 실제 한계는 20개 이상이므로 기록에 따로 표시하세요.</li></ol>
+<h2>측정값 비교하기</h2>
+<form><small>동전 수를 0~20 사이로 입력하세요. 페이지를 닫으면 기록이 사라져요.</small>
+<table><thead><tr><th>모양</th><th>1회</th><th>2회</th><th>3회</th></tr></thead><tbody>
+<tr><th scope="row">평평함</th><td><input aria-label="평평함 1회" type="number" min="0" max="20" required></td><td><input aria-label="평평함 2회" type="number" min="0" max="20" required></td><td><input aria-label="평평함 3회" type="number" min="0" max="20" required></td></tr><tr><th scope="row">지그재그</th><td><input aria-label="지그재그 1회" type="number" min="0" max="20" required></td><td><input aria-label="지그재그 2회" type="number" min="0" max="20" required></td><td><input aria-label="지그재그 3회" type="number" min="0" max="20" required></td></tr>
+</tbody></table><output aria-live="polite">여섯 칸을 채우면 평균이 표시됩니다.</output><button type="reset">기록 지우기</button></form>
+<h2>결과를 어떻게 해석할까?</h2>
+<p>종이를 접으면 단면에 높이가 생겨 길이 방향으로 휘기 어려워질 수 있어요. 하지만 접힌 부분이 벌어지거나 한쪽에만 동전이 쏠리면 결과가 달라집니다. 각 회차의 차이도 살펴보세요.</p>
+<p>“책 사이가 15cm일 때 평평한 다리는 평균 __개, 접은 다리는 평균 __개를 견뎠다.” 이렇게 관찰한 사실을 먼저 쓰고, 가설을 지지하는지 판단하세요. 두 다리가 모두 20개를 버텼다면 이 실험만으로 어느 쪽이 더 강한지 알기 어려워요.</p>
+<a href="./#write">다음에 시험할 가설 쓰기 →</a></main>
+<script>
+const form=document.querySelector('form'),out=form.querySelector('output'),hint=out.value
+form.onsubmit=e=>e.preventDefault()
+form.onreset=()=>out.value=hint
+form.oninput=()=>{
+ const inputs=Array.from(form.querySelectorAll('input'))
+ if(inputs.some(el=>!el.validity.valid)){out.value=hint;return}
+ const values=inputs.map(el=>el.valueAsNumber)
+ const mean=i=>((values[i]+values[i+1]+values[i+2])/3).toFixed(1)
+ out.value='평평함 '+mean(0)+'개 · 지그재그 '+mean(3)+'개'+(values.includes(20)?' (20개에서 멈춘 기록이 있어 실제 한계는 더 높을 수 있어요.)':'')
+}
+</script></body></html>
