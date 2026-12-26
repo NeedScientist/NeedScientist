@@ -6,12 +6,7 @@
 
   <title>NeedScientist | 과학 가설 실험 커뮤니티</title>
 
-  <meta name="description"
-        content="NeedScientist는 누구나 과학 가설을 공유하고 직접 실험하여 함께 검증하는 과학 커뮤니티입니다. needscientist, needscietnist">
-
-  <meta name="keywords"
-        content="NeedScientist, needscientist, needscietnist, 과학, 과학실험, 과학가설, 실험, 과학커뮤니티">
-
+  <meta name="description" content="NeedScientist(니드사이언티스트)에서 과학 가설을 찾고, 가상 진자 실험으로 예측을 비교하고, 직접 설계한 실험과 결과를 공유하세요.">
   <meta name="robots" content="index, follow">
 
   <link rel="canonical"
@@ -26,9 +21,29 @@
 
   <link rel="stylesheet" href="./style.css?v=20261016">
 
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="./js/config.js"></script>
-</head>
+<style>
+body{font-family:system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+.hero{padding:40px 0 24px;min-height:0;gap:28px}
+.hero h1{font-size:clamp(34px,5vw,66px);line-height:1.16}
+.lab{background:linear-gradient(135deg,#101f43,#193d79);color:#dae9ff;border-radius:26px;padding:26px;display:grid;gap:6px;text-decoration:none;font-size:14px}
+.lab b{color:#86ffdc;letter-spacing:.1em;font-size:12px}
+.lab strong{font-size:24px;color:white}.lab svg{width:100%;max-height:200px}
+.view{scroll-margin-top:78px;padding-top:26px}
+#filters{display:flex;gap:8px;flex-wrap:wrap}
+#filters>*{width:auto;margin:0;background:white;border:1px solid #d6deea;border-radius:12px;padding:10px;color:#274266;cursor:pointer;font-size:14px}
+#filters [aria-pressed=true],#list [aria-pressed=true]{background:#133a81;color:white}
+.search-box:focus-within{outline:2px solid #2563eb}
+#status,#draft{color:#526582;font-size:14px}
+#list article{display:flex;flex-direction:column}
+#list article p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+#list article div{margin-top:auto;display:flex;gap:8px}
+#list button{width:auto;padding:10px 14px}
+#detail p{white-space:pre-wrap;line-height:1.7}
+.x{float:right;font-size:24px;background:none;border:0;cursor:pointer}
+@media(max-width:850px){.hero{padding:24px 0 0;gap:20px}.lab{padding:18px}.lab svg{max-height:120px}.hero-buttons{display:flex;gap:7px}.hero-buttons button{padding:12px 8px}.nav{gap:4px;justify-content:space-between}.nav button{padding:9px 6px;font-size:13px}.view{scroll-margin-top:0}}
+</style></head>
 
 <body>
 
@@ -76,82 +91,15 @@
   <!-- HERO -->
 
   <section class="hero">
-
-    <div class="hero-text">
-
-      <span class="eyebrow">
-        SCIENCE × COMMUNITY
-      </span>
-
-      <h1>
-        궁금증을 가설로,<br>
-        <span>가설을 실험으로.</span>
-      </h1>
-
-      <p class="hero-description">
-        누구나 과학적 아이디어를 공유하고,
-        직접 실험하고,
-        함께 검증할 수 있습니다.
-      </p>
-
-      <p class="ai-notice">
-        ✦ NeedScientist의 웹사이트와 콘텐츠는
-        모두 AI를 활용해 제작되었습니다.
-      </p>
-
-      <div class="hero-buttons">
-
-        <button class="primary"
-                onclick="tab('write')">
-          가설 올리기
-        </button>
-
-        <button class="secondary"
-                onclick="tab('discover')">
-          가설 탐색하기
-        </button>
-
-      </div>
-
-    </div>
-
-
-    <div class="science-card">
-
-      <div class="science-card-title">
-        HOW IT WORKS
-      </div>
-
-      <div class="step">
-        <strong>01</strong>
-        <div>
-          <b>가설을 제안하세요</b>
-          <span>궁금한 과학적 아이디어를 공유합니다.</span>
-        </div>
-      </div>
-
-      <div class="step">
-        <strong>02</strong>
-        <div>
-          <b>직접 실험하세요</b>
-          <span>실험을 진행하고 결과를 기록합니다.</span>
-        </div>
-      </div>
-
-      <div class="step">
-        <strong>03</strong>
-        <div>
-          <b>함께 검증하세요</b>
-          <span>실험 결과를 공유하고 검증합니다.</span>
-        </div>
-      </div>
-
-    </div>
-
-  </section>
-
-
-  <!-- DISCOVER -->
+<div><span class="eyebrow">NEEDSCIENTIST　/　OPEN LAB</span>
+<h1>궁금증을 가설로,<br><span>가설을 실험으로.</span></h1>
+<p class="hero-description">과학 가설을 제안하고, 서로의 실험으로 예측을 확인하는 커뮤니티입니다.</p>
+<div class="hero-buttons"><button class="primary" onclick="tab('write')">＋ 가설 쓰기</button><button class="secondary" onclick="tab('discover')">가설 탐색 ↓</button></div></div>
+<a class="lab" href="./pendulum.html"><b>가상 실험실　/　01</b>
+<svg viewBox="0 0 360 174" aria-hidden="true"><defs><pattern id="dots" width="15" height="15" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#5773a8"/></pattern><radialGradient id="orb" cx=".3" cy=".25" r=".8"><stop stop-color="white"/><stop offset=".4" stop-color="#8bffdf"/><stop offset="1" stop-color="#19b49d"/></radialGradient></defs>
+<rect width="360" height="174" fill="url(#dots)"/><path d="M64 74Q180 224 296 74 M180 10V150" stroke="#90b7ff" fill="none" stroke-dasharray="4 4"/><path d="M73 100L180 10L287 100" stroke="#a8c6ff" fill="none"/><circle cx="73" cy="100" r="18" fill="#46689b"/><circle cx="180" cy="149" r="18" fill="#6990ce"/><circle cx="287" cy="100" r="21" fill="url(#orb)"/><circle cx="180" cy="10" r="5" fill="white"/></svg>
+<strong>진자의 길이와 주기 ↗</strong>지구와 달에서 왕복 시간을 비교해 보세요.</a></section>
+<!-- DISCOVER -->
 
   <section id="discover"
            class="view content-section">
@@ -163,25 +111,13 @@
           DISCOVER
         </span>
 
-        <h2>
-          새로운 가설을 탐색하세요
-        </h2>
-
-        <p>
-          다른 사람들이 생각한 과학적 아이디어를
-          발견하고 직접 실험해 보세요.
-        </p>
-      </div>
-
-    </div>
-
-
+        <h2>가설 탐색</h2></div></div>
     <div class="search-box">
 
       <span class="search-icon">⌕</span>
 
       <input
-        id="search"
+        id="search" aria-label="가설 검색"
         type="search"
         placeholder="가설 제목이나 내용을 검색하세요"
         autocomplete="off">
@@ -189,7 +125,8 @@
     </div>
 
 
-    <div id="list"
+    <div id="filters"><select id="topic" aria-label="과학 분야"><option value="">모든 분야</option></select><button id="saved" aria-pressed="false">☆ 저장한 가설</button><button id="clear">초기화</button></div>
+<p id="status" role="status"></p><div id="list"
          class="grid">
     </div>
 
@@ -218,7 +155,7 @@
       </p>
 
 
-      <form id="hypForm">
+      <form id="hypForm"><small id="draft"></small>
 
         <label>
           가설 제목
@@ -268,7 +205,7 @@
 
 
         <button class="primary submit-button">
-          가설 등록 · +10P
+          가설 등록
         </button>
 
       </form>
@@ -405,13 +342,14 @@
   </div>
 
   <small>
-    Built with AI · Science × Community
+    AI로 만든 과학 커뮤니티 · <a href="./pendulum.html">가상 실험실</a>
   </small>
 
 </footer>
 
 
-<script src="./js/app.js"></script>
+<script defer src="./js/lab.js"></script>
 
 </body>
 </html>
+
